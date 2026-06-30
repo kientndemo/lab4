@@ -1,0 +1,11 @@
+groups:
+- name: iris_latency_alerts
+  rules:
+  - alert: HighP95Latency
+    expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le)) > 0.1
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High Latency Alert for Iris API"
+      description: "p95 latency is > 100ms for the past 5 minutes (current value: {{ $value }}s)"
